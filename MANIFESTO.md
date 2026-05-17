@@ -146,6 +146,7 @@ There are two editions of AgentOS, both free, both AGPLv3:
 
 - **AgentOS Basic** — for the everyday citizen. Pre-configured, ready to run.
 - **AgentOS Hardcore** — for builders and hackers. Stripped-down, build your own.
+- **AgentOS Server** — for bare-metal server hardware, high-core-count CPUs, native NICs, accelerator backends, and sovereign local LLM inference.
 
 Same kernel. Same Validator. Same AgentLang. Different out-of-the-box experience.
 
@@ -158,6 +159,7 @@ The kernel is free, and stays free.
 Open source needs to eat. We sustain the free kernel through optional editions and services for those who need more than the open foundation provides:
 
 - **AgentOSLLM Pro** — premium intelligence as an optional drop-in upgrade for the local Ring-0 LLM. For power users.
+- **AgentOS Server Services** — deployment support, server certification, accelerator enablement, and production hardening for organizations that want AgentOS on their own hardware.
 - **Certified Editions** — compliance-ready builds for hospitals, government, defense, and KRITIS infrastructure operators. For regulated industries where compliance is structural, not aspirational.
 - **AgentOSLLM Cloud** — sovereign cloud reasoning when local isn't enough. Frontier-scale intelligence on your terms. For heavy workloads.
 

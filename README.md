@@ -36,7 +36,9 @@
 
 ## May 17, 2026 — AgentOS Server Milestone
 
-AgentOS now boots on real AMD EPYC server hardware with native network bring-up, a remote AgentOS control plane, and SMP enabled across the full machine.
+**AgentOS Server** is the server-class edition of AgentOS: the same Ring-0 AgentOS architecture, tuned for data-center hardware, high-core-count CPUs, native NIC bring-up, accelerator backends, and sovereign local LLM inference.
+
+AgentOS Server now boots on real AMD EPYC server hardware with native network bring-up, a remote AgentOS control plane, and SMP enabled across the full machine.
 
 **Validated on AMD EPYC 9354P:**
 
@@ -63,6 +65,22 @@ This is the first public AgentOS server milestone: no host Linux, no userspace m
 | Qwen official SGLang benchmark, 1 GPU | Qwen3-1.7B FP8 | GPU serving | 333.90 tok/s |
 
 These numbers are not all apples-to-apples. AgentOS is CPU-only and bare-metal; the GPU-serving numbers show the accelerator class we intend to attack next. See [BENCHMARKS.md](BENCHMARKS.md) for methodology notes and sources.
+
+---
+
+## AgentOS Product Family
+
+AgentOS is the platform. The product family grows from the same kernel, validator, AgentLang runtime, and Ring-0 Boot-LLM architecture:
+
+| Product | Purpose |
+|---|---|
+| **AgentOS Basic** | Everyday local AI operating system, free and open source |
+| **AgentOS Hardcore** | Builder and hacker edition for deep system experimentation |
+| **AgentOS Server** | Bare-metal server edition for EPYC/Xeon-class machines, native NICs, CPU/GPU acceleration, local LLM hosting, and sovereign inference |
+| **AgentOS Certified Editions** | Compliance-ready builds for regulated industries |
+| **AgentOSLLM Cloud** | Sovereign cloud reasoning when local hardware is not enough |
+
+AgentOS Server is not a Linux distribution and not a model server running on top of another OS. It is AgentOS on server hardware.
 
 ---
 
@@ -147,9 +165,9 @@ We do not build fast. We build correctly. The discipline that delivered Stage 11
   <img src="./assets/business-model.svg" alt="AgentOS editions and services — free for everyone with optional editions for those who need more" width="100%">
 </p>
 
-**The kernel is free, and stays free.** AgentOS Basic for the everyday citizen, AgentOS Hardcore for builders and hackers — both AGPLv3, both forever.
+**The kernel is free, and stays free.** AgentOS Basic for the everyday citizen, AgentOS Hardcore for builders and hackers, and the open AgentOS Server foundation are AGPLv3.
 
-For those who need more — premium intelligence, certified compliance builds for regulated industries, sovereign cloud reasoning — we offer optional editions and services. **These exist so we can keep the kernel free for everyone else.**
+For those who need more — server deployments, premium intelligence, certified compliance builds for regulated industries, sovereign cloud reasoning — we offer optional editions and services. **These exist so we can keep the kernel free for everyone else.**
 
 Partnership inquiries: **Tom.Stuhl@nefesh.ai**
 
