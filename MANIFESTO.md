@@ -90,7 +90,11 @@ When the system needs to reason about what to do next, it does not IPC to a user
 
 This is what AgentOS already does, today, in this repository.
 
-It runs cross-platform: x86_64 boot via QEMU TCG, aarch64 boot via Apple Silicon HVF acceleration. The same canonical inference function executes on both. The forward-pass produces deterministic, bit-exact output across architectures.
+It runs cross-platform: x86_64 boot, aarch64 boot via Apple Silicon HVF acceleration, and now real x86_64 server hardware. On AMD EPYC server hardware, AgentOS has brought up 64 logical CPUs, native network access, a remote AgentOS control plane, and CPU-only Boot-LLM inference in the same bare-metal system.
+
+The current server validation run measured **149.3 tokens/second CPU-only** on Qwen3-1.7B Q4_K_M over a 32-token generation window. That number is not the destination. It is proof that the architecture can leave the laboratory: the kernel boots, the network comes up, the cores register, and the LLM generates inside Ring-0 without a host operating system or GPU dependency.
+
+The same canonical inference function remains governed by deterministic validation. Where optimized architecture-specific paths are introduced, they are reconciled against the deterministic path rather than replacing it as the source of truth.
 
 This is not a research demo. This is **shipped, tagged, version-controlled, reproducible code**.
 

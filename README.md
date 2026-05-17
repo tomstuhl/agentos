@@ -7,12 +7,14 @@
 </p>
 
 <p align="center">
-  Executing a 1.7B parameter LLM directly on bare metal (x86_64 &amp; Apple Silicon HVF) with zero host OS overhead.
+  Executing a 1.7B parameter LLM directly on bare metal (x86_64 server hardware &amp; Apple Silicon HVF) with zero host OS overhead.
 </p>
 
 <p align="center">
   <a href="https://www.gnu.org/licenses/agpl-3.0"><img src="https://img.shields.io/badge/License-AGPL_v3-blue.svg" alt="License: AGPLv3"></a>
   <img src="https://img.shields.io/badge/Stage-11_Boot--LLM_Operational-brightgreen" alt="Stage 11">
+  <img src="https://img.shields.io/badge/AgentOS_Server-Live-brightgreen" alt="AgentOS Server">
+  <img src="https://img.shields.io/badge/CPU--only_LLM-149.3_tok%2Fs-brightgreen" alt="CPU-only LLM throughput">
   <img src="https://img.shields.io/badge/Targets-x86__64_%2B_aarch64-orange" alt="Cross-Platform">
   <img src="https://img.shields.io/badge/Tests-643_passing-success" alt="Tests">
   <img src="https://img.shields.io/badge/Build_Warnings-0-success" alt="Warnings">
@@ -29,6 +31,38 @@
 ## ▶ [WATCH THE DEMO — First AI Words on Bare Metal](#)
 
 > **YouTube link coming soon.** A 1.7-billion-parameter language model, loaded into Ring-0, executing on bare metal across two architectures. No Linux. No Windows. No host OS. Just AgentOS and the model.
+
+---
+
+## May 17, 2026 — AgentOS Server Milestone
+
+AgentOS now boots on real AMD EPYC server hardware with native network bring-up, a remote AgentOS control plane, and SMP enabled across the full machine.
+
+**Validated on AMD EPYC 9354P:**
+
+| Server Capability | Result |
+|---|---:|
+| Bare-metal x86_64 boot | Operational |
+| Logical CPUs online | 64 / 64 |
+| Network bring-up | Native NIC path online |
+| Remote AgentOS console | TCP and UDP control plane online |
+| Ring-0 Boot-LLM | Qwen3-1.7B Q4_K_M |
+| CPU-only LLM inference | 149.3 tok/s in a 32-token validation run |
+
+This is the first public AgentOS server milestone: no host Linux, no userspace model server, no GPU dependency. The Boot-LLM runs inside the AgentOS kernel on CPU alone.
+
+**External reference points:**
+
+| System / Runtime | Model | Mode | Reported Result |
+|---|---|---|---:|
+| AgentOS Server on AMD EPYC 9354P | Qwen3-1.7B Q4_K_M | CPU-only, Ring-0 | 149.3 tok/s |
+| Fast desktop CPU, llama.cpp/Ollama class runtime | Qwen3-1.7B Q4_K_M | CPU-only | 10-15 tok/s |
+| Intel i7-13700K, llama.cpp Q4 | Qwen3-1.7B | CPU-only | 35 tok/s |
+| Consumer GPU, 6 GB VRAM | Qwen3-1.7B | GPU | up to ~126 tok/s |
+| Qwen official SGLang benchmark, 1 GPU | Qwen3-1.7B BF16 | GPU serving | 227.80 tok/s |
+| Qwen official SGLang benchmark, 1 GPU | Qwen3-1.7B FP8 | GPU serving | 333.90 tok/s |
+
+These numbers are not all apples-to-apples. AgentOS is CPU-only and bare-metal; the GPU-serving numbers show the accelerator class we intend to attack next. See [BENCHMARKS.md](BENCHMARKS.md) for methodology notes and sources.
 
 ---
 
@@ -61,6 +95,8 @@ This is not a roadmap. This is **shipped code**.
 | Capability | Status |
 |---|---|
 | **Ring-0 Boot-LLM** (Qwen3-1.7B Q4_K_M) | Executing a 1.7B parameter LLM directly on bare metal |
+| **AgentOS Server** (AMD EPYC 9354P) | 64 logical CPUs online with native NIC control plane |
+| **CPU-Only LLM Inference** | 149.3 tok/s on a 32-token Qwen3-1.7B Q4_K_M validation run |
 | **Cross-Platform Determinism** | Bit-exact deterministic output on x86_64 and aarch64 |
 | **Apple Silicon HVF Acceleration** | Native ARM64 boot, hardware-accelerated |
 | **Unikernel Architecture** | Single Ring-0 address space, zero syscall overhead |
@@ -99,7 +135,7 @@ The classical user desktop runs alongside the **Agent Desktop** — live visuali
   <img src="./assets/roadmap.svg" alt="AgentOS roadmap from Stage 11 Boot-LLM through Stage 24+ Pure-AgentLang Kernel" width="100%">
 </p>
 
-We are at **Stage 11** today. Boot-LLM operational, cross-platform deterministic. **Stage 11 Closure** is active: the first complete AI sentence rendered on bare metal. After that: Sandboxing + AgentLang Migration begins (Stage 12), MCP Integration (13), Dual Desktop (14), VM-Hosting (16), and ultimately the Pure-AgentLang Kernel at Stage 24+.
+We are at **Stage 11** today. Boot-LLM is operational, cross-platform deterministic, and now validated on real x86_64 server hardware. The AgentOS Server milestone brings SMP, native network bring-up, and CPU-only LLM inference into the same bare-metal system. After Stage 11: Sandboxing + AgentLang Migration begins (Stage 12), MCP Integration (13), Dual Desktop (14), VM-Hosting (16), accelerator backends, and ultimately the Pure-AgentLang Kernel at Stage 24+.
 
 We do not build fast. We build correctly. The discipline that delivered Stage 11 with zero reverts is the discipline that gets us to Stage 24.
 
@@ -145,9 +181,9 @@ If you're an investor, builder, or visionary who wants the philosophy behind why
 
 ## Status
 
-**Stage 11 Phase 4.1 active.** Boot-LLM operational cross-platform. Forward-pass deterministic. ARM-Portierung complete and clean.
+**Stage 11 AgentOS Server milestone complete.** Boot-LLM operational cross-platform. Forward-pass deterministic. Real AMD EPYC server boot validated with 64 logical CPUs online, native NIC control plane, and CPU-only Qwen3-1.7B Q4_K_M inference measured at 149.3 tok/s in a 32-token validation run.
 
-**Next milestone:** First complete AI sentence on bare metal — *"Hello World... I'm the first AI"* — both architectures, bit-exact deterministic.
+**Next milestone:** repeatable long-run benchmark protocol, larger generation windows, continued byte/logit-accuracy validation, and accelerator integration without abandoning the Ring-0 AgentOS architecture.
 
 ---
 
