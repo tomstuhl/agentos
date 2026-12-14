@@ -2,6 +2,12 @@
   <img src="./assets/logo-wordmark.svg" alt="AgentOS" width="600">
 </p>
 
+## AgentOS is now Zero
+
+Silicate continues to develop the AgentOS kernel under the name **Zero**. This repository documents the original AgentOS design and its first server benchmarks.
+
+[Zero source code and build instructions](https://github.com/silicatetech/zero) · [Zero releases](https://github.com/silicatetech/zero/releases)
+
 <p align="center">
   <strong>The first native Ring-0 Operating System built exclusively for the AI era.</strong>
 </p>
@@ -86,9 +92,7 @@ AgentOS Server is not a Linux distribution and not a model server running on top
 
 ## AgentOS is Open Source
 
-> The full source code of the kernel will be published to this repository under the **AGPLv3** license. Until then, early source access is restricted to select **design partners and core contributors**.
->
-> If you want to be among the first to see the code: email **Tom.Stuhl@nefesh.ai**.
+The kernel source is available under the GNU AGPLv3 license. [Browse the Zero kernel on GitHub](https://github.com/silicatetech/zero).
 
 ---
 
