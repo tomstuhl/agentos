@@ -1,5 +1,7 @@
 # AgentOS Server Benchmarks
 
+> This page records the May 2026 AgentOS server run. Silicate now develops the kernel as **Zero**. [Read the June CPU benchmark and test conditions](https://github.com/silicatetech/zero/blob/v0.1.0/docs/benchmarks/qwen3-1-7b-zero-vs-linux-cpu-2026-06-03.md).
+
 Last updated: May 17, 2026
 
 This page tracks public-facing AgentOS benchmark milestones and external comparison points. The goal is to compare cautiously: text-generation/decode throughput is not the same as prompt-processing/prefill throughput, and GPU-serving benchmarks are not directly equivalent to CPU-only bare-metal inference.

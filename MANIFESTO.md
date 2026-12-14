@@ -1,5 +1,7 @@
 # The AgentOS Manifesto
 
+> This is the original AgentOS manifesto. Silicate released the kernel as **Zero** in June 2026. [Explore Zero on GitHub](https://github.com/silicatetech/zero).
+
 ## On the Death of the Operating System As We Know It
 
 ---
